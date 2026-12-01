@@ -1,5 +1,5 @@
 // Weekly check that the crawler list is still current. It reports:
-// - names in the community ai.robots.txt list that nobody has reviewed yet
+// - names in a community bot list that nobody has reviewed yet
 // - official IP-range files that stopped working
 //
 //   npm run check-sources                       print the report; exit code 1 if anything needs review
@@ -54,7 +54,7 @@ for (const c of aiCrawlers) {
 
 const lines = [];
 if (unseen.size) {
-  lines.push(`## New in the ai.robots.txt list (${unseen.size})`, "");
+  lines.push(`## New names in a community bot list (${unseen.size})`, "");
   lines.push("For each one: add it to `src/crawlers.ts` with its purpose, or leave it out. Then run `npm run check-sources -- --mark-reviewed` and update `listUpdated`.", "");
   lines.push("| Name | Operator | Function | Description |", "|---|---|---|---|");
   for (const { name, info } of unseen.values()) {

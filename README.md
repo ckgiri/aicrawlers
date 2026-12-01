@@ -351,7 +351,7 @@ Matching is case-insensitive and on whole tokens: `GPTBot/1.2` matches, `NotGPTB
 ## How the list stays current
 
 A GitHub Action runs every Monday:
-- It compares the list with the community [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) list and with the operators' official IP-range files.
+- It compares the list with community bot lists and with the operators' official IP-range files.
 - New names and broken files open an issue for review.
 - Reviewed changes ship as a new version.
 

@@ -1,6 +1,6 @@
 name: Check crawler list
 
-# Every Monday: look for new AI crawlers in the ai.robots.txt list and check the official
+# Every Monday: look for new AI crawlers in community bot lists and check the official
 # IP-range files. Anything that needs a human opens (or updates) one issue.
 on:
   schedule:
