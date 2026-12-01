@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+- **87 AI crawlers** (was 39), including ChatGPT Agent, OAI-AdsBot, Claude-Code, Claude-Agent, Gemini-Deep-Research, Google-NotebookLM, GoogleAgent-Mariner, meta-webindexer, Amzn-SearchBot, Amzn-User, NovaAct, AzureAI-SearchBot, MistralAI-Training, MistralAI-Index, xAI-Grok, GrokBot, TikTokSpider, DoubaoBot, DeepSeekBot, QwenBot, KimiBot, Hunyuan, ERNIEBot, PetalBot, YandexAdditional, Bravebot, ExaBot, TavilyBot and Cloudflare-AutoRAG.
+- **Catch fake bots:** `verifyAiCrawler({ userAgent, ip })` from `aicrawlers/verify` checks the operator's official IP ranges or reverse DNS, and says `verified: true`, `false` or `null` (can't tell), with a reason. CLI: `npx aicrawlers verify <ip> "<user agent>"`.
+- **Blocking rules for more servers:** `apacheRules()` (.htaccess), `caddyRules()`, `cloudflareExpression()` and `cloudflareExpressions()` (split to fit Cloudflare's 4096-character limit), and `nextProxy()` (Next.js `proxy.ts`). CLI: `npx aicrawlers apache | caddy | cloudflare | next`.
+- `allow` option for `isAiCrawler()` and `getAiCrawler()`.
+- `listUpdated`: the date the list was last reviewed.
+- The list is checked every week against the ai.robots.txt list and the operators' IP-range files; changes open an issue for review.
+- README: the full table of supported crawlers, and how to block AI crawlers on each platform.
+
 ## 1.0.0
 
 - First release.

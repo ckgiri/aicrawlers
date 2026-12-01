@@ -1,13 +1,49 @@
 #!/usr/bin/env node
-import { aiCrawlers, getAiCrawler, nginxMap, purposes, robotsTxt, version, type Purpose, type RuleOptions } from "./index.js";
+import {
+  aiCrawlers,
+  apacheRules,
+  caddyRules,
+  cloudflareExpressions,
+  getAiCrawler,
+  listUpdated,
+  nextProxy,
+  nginxMap,
+  purposes,
+  robotsTxt,
+  version,
+  type Purpose,
+  type RuleOptions,
+} from "./index.js";
+import { verifyAiCrawler } from "./verify.js";
+
+const GENERATORS: Record<string, (options: RuleOptions) => string> = {
+  robots: robotsTxt,
+  nginx: nginxMap,
+  apache: apacheRules,
+  caddy: caddyRules,
+  cloudflare: (options) => {
+    const rules = cloudflareExpressions(options);
+    if (rules.length <= 1) return `${rules[0] ?? ""}\n`;
+    return rules.map((r, i) => `# Rule ${i + 1} of ${rules.length}: create a custom rule with this expression and the Block action\n${r}\n`).join("\n");
+  },
+  next: nextProxy,
+};
 
 const HELP = `aicrawlers ${version}: known AI crawlers, and rules to block them
+${aiCrawlers.length} crawlers, list updated ${listUpdated}
 
 Usage
-  aicrawlers check "<user agent>"     Is it an AI crawler? (exit code 0 yes, 1 no)
-  aicrawlers list [--json]            Every known AI crawler
-  aicrawlers robots [rule options]    robots.txt rules
-  aicrawlers nginx [rule options]     nginx map for blocking on the server
+  aicrawlers check "<user agent>"        Is it an AI crawler? (exit code 0 yes, 1 no)
+  aicrawlers verify <ip> "<user agent>"  Is it really that crawler? (0 real, 1 fake, 3 can't tell)
+  aicrawlers list [--json]               Every known AI crawler
+
+Blocking rules (take the rule options below)
+  aicrawlers robots       robots.txt
+  aicrawlers nginx        nginx map
+  aicrawlers apache       Apache / .htaccess (mod_rewrite)
+  aicrawlers caddy        Caddyfile
+  aicrawlers cloudflare   Cloudflare WAF custom rule expression
+  aicrawlers next         Next.js proxy.ts / middleware.ts
 
 Rule options
   --block <purposes>   training, search, user, other, or all (default: training)
@@ -21,7 +57,9 @@ Options
 
 Examples
   npx aicrawlers robots --block training >> robots.txt
+  npx aicrawlers nginx --block all --allow OAI-SearchBot,PerplexityBot
   npx aicrawlers check "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)"
+  npx aicrawlers verify 20.15.240.64 "GPTBot/1.2"
 `;
 
 function fail(message: string): never {
@@ -88,10 +126,21 @@ if (flags.version) {
       process.stdout.write(`${c.name.padEnd(w)}  ${c.operator.padEnd(o)}  ${c.purpose}${note}\n`);
     }
   }
-} else if (command === "robots") {
-  process.stdout.write(robotsTxt(ruleOptions(flags)));
-} else if (command === "nginx") {
-  process.stdout.write(nginxMap(ruleOptions(flags)));
+} else if (command === "verify") {
+  const [ip, ...ua] = rest;
+  if (!ip || !ua.length) fail("verify needs an IP and a user agent");
+  void verifyAiCrawler({ ip, userAgent: ua.join(" ") }).then((v) => {
+    if (flags.json) process.stdout.write(`${JSON.stringify(v, null, 2)}\n`);
+    else {
+      const verdict = v.verified === true ? "Real" : v.verified === false ? "FAKE" : "Can't tell";
+      process.stdout.write(`${verdict}${v.crawler ? ` ${v.crawler.name}` : ""}: ${v.reason}\n`);
+    }
+    process.exitCode = v.verified === true ? 0 : v.verified === false ? 1 : 3;
+  });
+} else if (GENERATORS[command]) {
+  const options = ruleOptions(flags);
+  const out = GENERATORS[command](options);
+  process.stdout.write(out);
 } else {
   fail(`unknown command "${command}"`);
 }

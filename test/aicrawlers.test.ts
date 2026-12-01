@@ -17,6 +17,10 @@ const REAL: Record<string, string> = {
   Amazonbot: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/600.2.5 (KHTML, like Gecko) Version/8.0.2 Safari/600.2.5 (Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)",
   "Ai2Bot-Dolma": "Mozilla/5.0 (compatible) Ai2Bot-Dolma (+https://www.allenai.org/crawler)",
   "Kangaroo Bot": "Mozilla/5.0 (compatible; Kangaroo Bot/1.0)",
+  "ChatGPT Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ChatGPT Agent",
+  DeepSeekBot: "Mozilla/5.0 (compatible; DeepSeekBot/1.0; +https://www.deepseek.com/bot)",
+  "GoogleOther-Image": "GoogleOther-Image/1.0",
+  YandexAdditional: "Mozilla/5.0 (compatible; YandexAdditionalBot/3.0; +http://yandex.com/bots)",
   omgili: "omgilibot/0.4 +http://omgili.com",
 };
 
@@ -58,6 +62,11 @@ describe("getAiCrawler", () => {
     expect(getAiCrawler(REAL.GPTBot, { purpose: "training" })?.name).toBe("GPTBot");
     expect(getAiCrawler(REAL.GPTBot, { purpose: "search" })).toBeUndefined();
     expect(getAiCrawler(REAL["OAI-SearchBot"], { purpose: ["search", "user"] })?.name).toBe("OAI-SearchBot");
+  });
+
+  it("skips allowed crawlers", () => {
+    expect(getAiCrawler(REAL["OAI-SearchBot"], { allow: ["oai-searchbot"] })).toBeUndefined();
+    expect(getAiCrawler(REAL.GPTBot, { allow: ["OAI-SearchBot"] })?.name).toBe("GPTBot");
   });
 
   it("rejects unknown purposes", () => {
@@ -116,8 +125,10 @@ describe("robotsTxt", () => {
   });
 
   it("agrees with blockedCrawlers", () => {
-    const names = blockedCrawlers({ block: ["user"] }).map((c) => c.name);
-    expect(names).toEqual(["ChatGPT-User", "Claude-User", "Perplexity-User", "Meta-ExternalFetcher", "MistralAI-User"]);
+    const blocked = blockedCrawlers({ block: ["user"] });
+    expect(blocked.length).toBeGreaterThan(5);
+    expect(blocked.every((c) => c.purpose === "user")).toBe(true);
+    expect(blocked.map((c) => c.name)).toContain("ChatGPT-User");
   });
 });
 
