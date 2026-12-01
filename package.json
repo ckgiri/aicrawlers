@@ -1,0 +1,30 @@
+{
+  "name": "aicrawlers",
+  "version": "0.0.0",
+  "description": "List of AI crawlers, and tell whether a request comes from one, like GPTBot, ClaudeBot or PerplexityBot, from its user agent (placeholder - in development)",
+  "keywords": [
+    "ai",
+    "bot",
+    "crawler",
+    "user-agent",
+    "gptbot",
+    "claudebot",
+    "llm",
+    "robots"
+  ],
+  "homepage": "https://github.com/ckgiri/aicrawlers#readme",
+  "bugs": {
+    "url": "https://github.com/ckgiri/aicrawlers/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/aicrawlers.git"
+  },
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "README.md"
+  ],
+  "author": "CK Giri <ckgdev@gmail.com>",
+  "license": "MIT"
+}
