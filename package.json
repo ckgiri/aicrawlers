@@ -1,6 +1,6 @@
 {
   "name": "aicrawlers",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Known AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Bytespider, CCBot and 97 more) with what each one is for, isAiCrawler(userAgent), fake-bot verification, and blocking rules for robots.txt, nginx, Apache, Caddy, Cloudflare and Next.js. Zero dependencies.",
   "keywords": [
     "ai-crawlers",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- README: clearer description of how the list is checked each week. No code changes.
+
 ## 1.2.0
 
 - **The list now comes from [Known AI Bots](https://github.com/ckgiri/known-ai-bots)**, the open list behind aicrawlers. It's bundled in, so there are still no dependencies.
