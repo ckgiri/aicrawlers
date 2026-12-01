@@ -1,30 +1,72 @@
 {
   "name": "aicrawlers",
-  "version": "0.0.0",
-  "description": "List of AI crawlers, and tell whether a request comes from one, like GPTBot, ClaudeBot or PerplexityBot, from its user agent (placeholder - in development)",
+  "version": "1.0.0",
+  "description": "Known AI crawlers (GPTBot, ClaudeBot, PerplexityBot and 36 more) with what each one is for, isAiCrawler(userAgent), and robots.txt and nginx rules to block them. Zero dependencies.",
   "keywords": [
-    "ai",
-    "bot",
-    "crawler",
+    "ai-crawlers",
+    "ai-bots",
+    "isbot",
+    "bot-detection",
     "user-agent",
+    "crawler",
     "gptbot",
     "claudebot",
+    "perplexitybot",
+    "robots.txt",
+    "nginx",
+    "middleware",
     "llm",
-    "robots"
+    "ai-training"
   ],
+  "license": "MIT",
+  "author": "CK Giri <ckgdev@gmail.com>",
   "homepage": "https://github.com/ckgiri/aicrawlers#readme",
-  "bugs": {
-    "url": "https://github.com/ckgiri/aicrawlers/issues"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ckgiri/aicrawlers.git"
   },
-  "main": "index.js",
+  "bugs": {
+    "url": "https://github.com/ckgiri/aicrawlers/issues"
+  },
+  "funding": "https://github.com/sponsors/ckgiri",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "aicrawlers": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
-    "index.js",
-    "README.md"
+    "dist",
+    "CHANGELOG.md"
   ],
-  "author": "CK Giri <ckgdev@gmail.com>",
-  "license": "MIT"
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "tsup --silent && vitest run",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
 }
