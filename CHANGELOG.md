@@ -2,7 +2,7 @@
 
 ## 1.2.0
 
-- **The list now comes from [Known AI Bots](https://github.com/known-ai-bots/known-ai-bots)**, the open list behind aicrawlers. It's bundled in, so there are still no dependencies.
+- **The list now comes from [Known AI Bots](https://github.com/ckgiri/known-ai-bots)**, the open list behind aicrawlers. It's bundled in, so there are still no dependencies.
 - **102 crawlers** (was 87). New: Cloudflare-AI-Search, Google-GeminiNotebook, ExaSearchBot, ExaUser, ElevenlabsBot, ElevenlabsCrawler, Reflectionbot, SBIntuitionsBot, ShapBot, Shap-User, LinkupBot, atlassian-bot, amazon-kendra, amazon-QBusiness, Diffbot-User, Liner-User, KlaviyoAIBot, Mozilla-Tabstack, Haiku-SearchBot, TerraCotta and Channel3Bot.
 - **Removed** tokens that no operator documents or that caused false matches: ExaBot (it also matched Exalead's unrelated Exabot), Claude-Code (Claude Code fetches as Claude-User), Crawl4AI, LAIONDownloader, MoonshotBot and YiBot.
 - **Corrected purposes** from the operators' own documentation: Amazonbot is `training` (Amazon says it may train Amazon AI models); Diffbot, ImagesiftBot, omgili, Cotoyogi and ICC-Crawler are `other` (not documented as training).

@@ -16,7 +16,7 @@ A list of 102 AI crawlers and agents (GPTBot, ClaudeBot, PerplexityBot, Google-E
 - `isAiCrawler(userAgent)` for your server or middleware
 - `verifyAiCrawler()` to catch fake bots, using the operators' official IP ranges and reverse DNS
 - Ready-made blocking rules for **robots.txt, nginx, Apache (.htaccess), Caddy, Cloudflare and Next.js**
-- Built on [Known AI Bots](https://github.com/known-ai-bots/known-ai-bots), the open list where every bot links to its operator's documentation (or is marked as undocumented), checked every week
+- Built on [Known AI Bots](https://github.com/ckgiri/known-ai-bots), the open list where every bot links to its operator's documentation (or is marked as undocumented), checked every week
 
 Zero dependencies. Works in Node, Bun, Deno, edge runtimes and browsers.
 
@@ -365,7 +365,7 @@ Names left out on purpose, such as generic tokens like `Spider` or `Scrapy` that
 
 **Does blocking Google-Extended affect Google Search?** No. Google-Extended only controls Gemini training and grounding. Googlebot is separate and never matched.
 
-**A crawler is missing.** The list lives in [Known AI Bots](https://github.com/known-ai-bots/known-ai-bots). Open an issue there with a link to its documentation or an example User-Agent.
+**A crawler is missing.** The list lives in [Known AI Bots](https://github.com/ckgiri/known-ai-bots). Open an issue there with a link to its documentation or an example User-Agent.
 
 ## Sponsors
 

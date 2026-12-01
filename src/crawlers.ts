@@ -1,4 +1,4 @@
-// The list comes from Known AI Bots (https://github.com/known-ai-bots/known-ai-bots), the open,
+// The list comes from Known AI Bots (https://github.com/ckgiri/known-ai-bots), the open,
 // sourced list of AI bots. It is bundled in at build time, so aicrawlers has no dependencies.
 import data from "known-ai-bots/bots.json";
 
