@@ -1,5 +1,14 @@
 # aicrawlers
 
+<p>
+  <a href="https://www.npmjs.com/package/aicrawlers"><img src="https://img.shields.io/npm/v/aicrawlers" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/aicrawlers"><img src="https://img.shields.io/npm/dm/aicrawlers" alt="npm downloads per month"></a>
+  <a href="https://bundlephobia.com/package/aicrawlers"><img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="zero dependencies"></a>
+  <a href="https://github.com/ckgiri/aicrawlers/actions/workflows/ci.yml"><img src="https://github.com/ckgiri/aicrawlers/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ckgiri/aicrawlers/actions/workflows/check-sources.yml"><img src="https://img.shields.io/badge/list%20updated-2026--12--01-blue" alt="crawler list updated 2026-12-01"></a>
+  <a href="https://github.com/ckgiri/aicrawlers/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/aicrawlers" alt="MIT license"></a>
+</p>
+
 **Know when a request comes from an AI crawler, check it's real, and block the ones you don't want.**
 
 A list of 87 AI crawlers and agents (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Bytespider, CCBot, Meta-ExternalAgent, Amazonbot, DeepSeekBot, GrokBot…) with who runs each one and what it's for: training AI models, AI search, or fetching a page for a user.

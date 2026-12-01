@@ -32,5 +32,9 @@ const text = readFileSync(file, "utf8");
 const start = text.indexOf(START);
 const end = text.indexOf(END);
 if (start === -1 || end === -1) throw new Error(`No ${START} … ${END} markers in ${file}`);
-writeFileSync(file, text.slice(0, start) + table + text.slice(end + END.length));
+const badgeDate = listUpdated.replace(/-/g, "--");
+const updated = (text.slice(0, start) + table + text.slice(end + END.length))
+  .replace(/list%20updated-[\d-]+-blue/, `list%20updated-${badgeDate}-blue`)
+  .replace(/crawler list updated \d{4}-\d{2}-\d{2}/, `crawler list updated ${listUpdated}`);
+writeFileSync(file, updated);
 console.log(`Wrote ${aiCrawlers.length} crawlers to ${file}`);
