@@ -5,18 +5,18 @@
   <a href="https://www.npmjs.com/package/aicrawlers"><img src="https://img.shields.io/npm/dm/aicrawlers" alt="npm downloads per month"></a>
   <a href="https://bundlephobia.com/package/aicrawlers"><img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="zero dependencies"></a>
   <a href="https://github.com/ckgiri/aicrawlers/actions/workflows/ci.yml"><img src="https://github.com/ckgiri/aicrawlers/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/ckgiri/aicrawlers/actions/workflows/check-sources.yml"><img src="https://img.shields.io/badge/list%20updated-2026--12--01-blue" alt="crawler list updated 2026-12-01"></a>
+  <a href="https://github.com/ckgiri/aicrawlers/actions/workflows/check-sources.yml"><img src="https://img.shields.io/badge/list%20updated-2026--12--02-blue" alt="crawler list updated 2026-12-02"></a>
   <a href="https://github.com/ckgiri/aicrawlers/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/aicrawlers" alt="MIT license"></a>
 </p>
 
 **Know when a request comes from an AI crawler, check it's real, and block the ones you don't want.**
 
-A list of 87 AI crawlers and agents (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Bytespider, CCBot, Meta-ExternalAgent, Amazonbot, DeepSeekBot, GrokBot…) with who runs each one and what it's for: training AI models, AI search, or fetching a page for a user.
+A list of 102 AI crawlers and agents (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Bytespider, CCBot, Meta-ExternalAgent, Amazonbot, DeepSeekBot, GrokBot…) with who runs each one and what it's for: training AI models, AI search, or fetching a page for a user.
 
 - `isAiCrawler(userAgent)` for your server or middleware
 - `verifyAiCrawler()` to catch fake bots, using the operators' official IP ranges and reverse DNS
 - Ready-made blocking rules for **robots.txt, nginx, Apache (.htaccess), Caddy, Cloudflare and Next.js**
-- Checked every week against operators' documentation and the community [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) list
+- Built on [Known AI Bots](https://github.com/known-ai-bots/known-ai-bots), the open list where every bot links to its operator's documentation (or is marked as undocumented), checked every week
 
 Zero dependencies. Works in Node, Bun, Deno, edge runtimes and browsers.
 
@@ -204,7 +204,7 @@ From the terminal: `npx aicrawlers verify 20.15.240.64 "GPTBot/1.2"`.
 | Export | Returns |
 |---|---|
 | `isAiCrawler(userAgent, options?)` | `true` when the User-Agent belongs to a known AI crawler. `isAiBot` is the same function. |
-| `getAiCrawler(userAgent, options?)` | The crawler (`name`, `operator`, `purpose`, and `ipRanges` or `rdns` when known), or `undefined`. |
+| `getAiCrawler(userAgent, options?)` | The crawler (`name`, `operator`, `purpose`, and when known `docs`, `respectsRobotsTxt`, `ipRanges`, `rdns`, `signatureAgent` and `notes`), or `undefined`. |
 | `aiCrawlers` | Every known crawler, frozen. |
 | `aiCrawlerPattern` | A case-insensitive `RegExp` matching any crawler's token. |
 | `listUpdated` | The date the list was last reviewed, e.g. `"2026-12-01"`. |
@@ -240,29 +240,30 @@ Matching is case-insensitive and on whole tokens: `GPTBot/1.2` matches, `NotGPTB
 ## Supported AI crawlers
 
 <!-- crawlers:start -->
-**87 AI crawlers**, list updated 2026-12-01.
+**102 AI crawlers**, list updated 2026-12-02.
 
 | User-Agent | Operator | Purpose | Notes |
 |---|---|---|---|
-| YiBot | 01.AI | AI training |  |
 | QwenBot | Alibaba | AI training |  |
 | TongyiBot | Alibaba | User fetch |  |
 | AI2Bot | Allen Institute for AI | AI training |  |
 | Ai2Bot-Dolma | Allen Institute for AI | AI training |  |
-| Amazonbot | Amazon | AI search | verifiable (reverse DNS) |
+| amazon-kendra | Amazon | AI search |  |
+| amazon-QBusiness | Amazon | AI search |  |
+| Amazonbot | Amazon | AI training | verifiable (reverse DNS) |
 | Amzn-SearchBot | Amazon | AI search |  |
 | Amzn-User | Amazon | User fetch |  |
 | bedrockbot | Amazon | Other AI |  |
 | NovaAct | Amazon | User fetch |  |
 | anthropic-ai | Anthropic | AI training |  |
 | Claude-Agent | Anthropic | User fetch |  |
-| Claude-Code | Anthropic | User fetch |  |
 | Claude-SearchBot | Anthropic | AI search |  |
 | Claude-User | Anthropic | User fetch |  |
 | Claude-Web | Anthropic | Other AI |  |
 | ClaudeBot | Anthropic | AI training |  |
-| Applebot | Apple | AI search | verifiable (reverse DNS) |
+| Applebot | Apple | AI search | verifiable (IP ranges) |
 | Applebot-Extended | Apple | AI training | robots.txt only |
+| atlassian-bot | Atlassian | AI search |  |
 | ERNIEBot | Baidu | AI training |  |
 | YiyanBot | Baidu | User fetch |  |
 | Bravebot | Brave | AI search |  |
@@ -270,67 +271,81 @@ Matching is case-insensitive and on whole tokens: `GPTBot/1.2` matches, `NotGPTB
 | Bytespider | ByteDance | AI training |  |
 | DoubaoBot | ByteDance | Other AI |  |
 | TikTokSpider | ByteDance | AI training |  |
-| Cloudflare-AutoRAG | Cloudflare | AI search |  |
+| TerraCotta | Ceramic AI | AI search |  |
+| Channel3Bot | Channel3 | AI search | verifiable (reverse DNS) |
+| Cloudflare-AI-Search | Cloudflare | AI search |  |
+| Cloudflare-AutoRAG | Cloudflare | AI search | robots.txt only |
 | cohere-ai | Cohere | Other AI |  |
 | cohere-training-data-crawler | Cohere | AI training |  |
-| CCBot | Common Crawl | AI training |  |
-| Crawl4AI | Crawl4AI (open source) | Other AI |  |
+| CCBot | Common Crawl | AI training | verifiable (IP ranges) |
 | DeepSeekBot | DeepSeek | AI training |  |
-| Diffbot | Diffbot | AI training |  |
-| DuckAssistBot | DuckDuckGo | AI search |  |
-| ExaBot | Exa | AI search |  |
+| Diffbot | Diffbot | Other AI |  |
+| Diffbot-User | Diffbot | User fetch |  |
+| DuckAssistBot | DuckDuckGo | AI search | verifiable (IP ranges) |
+| ElevenlabsBot | ElevenLabs | User fetch |  |
+| ElevenlabsCrawler | ElevenLabs | AI training |  |
+| ExaSearchBot | Exa | AI search |  |
+| ExaUser | Exa | User fetch |  |
 | FirecrawlAgent | Firecrawl | Other AI |  |
 | Gemini-Deep-Research | Google | User fetch |  |
-| Google-Agent | Google | User fetch |  |
-| Google-CloudVertexBot | Google | Other AI | verifiable (reverse DNS) |
+| Google-Agent | Google | User fetch | verifiable (IP ranges) |
+| Google-CloudVertexBot | Google | Other AI | verifiable (IP ranges) |
 | Google-Extended | Google | AI training | robots.txt only |
-| Google-NotebookLM | Google | User fetch |  |
+| Google-GeminiNotebook | Google | User fetch | verifiable (reverse DNS) |
+| Google-NotebookLM | Google | User fetch | verifiable (reverse DNS) |
 | GoogleAgent-Mariner | Google | User fetch |  |
-| GoogleOther | Google | Other AI | verifiable (reverse DNS) |
-| GoogleOther-Image | Google | Other AI | verifiable (reverse DNS) |
-| GoogleOther-Video | Google | Other AI | verifiable (reverse DNS) |
-| ImagesiftBot | Hive | AI training |  |
+| GoogleOther | Google | Other AI | verifiable (IP ranges) |
+| GoogleOther-Image | Google | Other AI | verifiable (IP ranges) |
+| GoogleOther-Video | Google | Other AI | verifiable (IP ranges) |
+| Haiku-SearchBot | Haiku | User fetch |  |
+| ImagesiftBot | Hive | Other AI |  |
 | PanguBot | Huawei | AI training |  |
-| PetalBot | Huawei | AI search |  |
+| PetalBot | Huawei | AI search | verifiable (reverse DNS) |
 | iaskspider | iAsk.ai | AI search |  |
 | img2dataset | img2dataset | AI training |  |
 | kagi-fetcher | Kagi | User fetch |  |
 | Kangaroo Bot | Kangaroo LLM | AI training |  |
-| LAIONDownloader | LAION | AI training |  |
+| KlaviyoAIBot | Klaviyo | Other AI |  |
+| Liner-User | Liner | User fetch |  |
 | LinerBot | Liner | Other AI |  |
+| LinkupBot | Linkup | AI search |  |
 | Manus-User | Manus | User fetch |  |
 | FacebookBot | Meta | AI training |  |
 | Meta-ExternalAgent | Meta | AI training |  |
 | Meta-ExternalFetcher | Meta | User fetch |  |
-| meta-webindexer | Meta | AI search |  |
+| Meta-WebIndexer | Meta | AI search |  |
 | AzureAI-SearchBot | Microsoft | AI search |  |
-| MistralAI-Index | Mistral | AI search |  |
+| MistralAI-Index | Mistral | AI search | verifiable (IP ranges) |
 | MistralAI-Training | Mistral | AI training |  |
-| MistralAI-User | Mistral | User fetch |  |
-| Kimi-SearchBot | Moonshot AI | AI search |  |
-| Kimi-User | Moonshot AI | User fetch |  |
-| KimiBot | Moonshot AI | AI training |  |
-| MoonshotBot | Moonshot AI | AI training |  |
-| ICC-Crawler | NICT (Japan) | AI training |  |
+| MistralAI-User | Mistral | User fetch | verifiable (IP ranges) |
+| Kimi-SearchBot | Moonshot AI | AI search | verifiable (IP ranges) |
+| Kimi-User | Moonshot AI | User fetch | verifiable (IP ranges) |
+| KimiBot | Moonshot AI | AI training | verifiable (IP ranges) |
+| Mozilla-Tabstack | Mozilla | User fetch |  |
+| ICC-Crawler | NICT (Japan) | Other AI |  |
 | ChatGPT Agent | OpenAI | User fetch |  |
 | ChatGPT-User | OpenAI | User fetch | verifiable (IP ranges) |
 | GPTBot | OpenAI | AI training | verifiable (IP ranges) |
-| OAI-AdsBot | OpenAI | Other AI |  |
+| OAI-AdsBot | OpenAI | Other AI | verifiable (IP ranges) |
 | OAI-SearchBot | OpenAI | AI search | verifiable (IP ranges) |
+| Shap-User | Parallel Web Systems | User fetch |  |
+| ShapBot | Parallel Web Systems | AI search | verifiable (IP ranges) |
 | Perplexity-User | Perplexity | User fetch | verifiable (IP ranges) |
 | PerplexityBot | Perplexity | AI search | verifiable (IP ranges) |
 | PhindBot | Phind | AI search |  |
-| Cotoyogi | ROIS (Japan) | AI training |  |
+| Reflectionbot | Reflection AI | AI training | verifiable (IP ranges) |
+| Cotoyogi | ROIS (Japan) | Other AI |  |
+| SBIntuitionsBot | SB Intuitions (SoftBank) | AI training |  |
 | SemrushBot-OCOB | Semrush | Other AI |  |
 | TavilyBot | Tavily | AI search |  |
 | Hunyuan | Tencent | AI training |  |
 | Timpibot | Timpi | AI training |  |
-| omgili | Webz.io | AI training |  |
+| omgili | Webz.io | Other AI |  |
 | Webzio-Extended | Webz.io | AI training | robots.txt only |
 | GrokBot | xAI | Other AI |  |
 | xAI-Grok | xAI | AI training |  |
-| YandexAdditional | Yandex | Other AI |  |
-| YouBot | You.com | AI search |  |
+| YandexAdditional | Yandex | Other AI | verifiable (reverse DNS) |
+| YouBot | You.com | AI search | verifiable (reverse DNS) |
 <!-- crawlers:end -->
 
 ## How the list stays current
@@ -350,7 +365,7 @@ Names left out on purpose, such as generic tokens like `Spider` or `Scrapy` that
 
 **Does blocking Google-Extended affect Google Search?** No. Google-Extended only controls Gemini training and grounding. Googlebot is separate and never matched.
 
-**A crawler is missing.** Open an issue or a pull request with a link to its documentation or an example User-Agent.
+**A crawler is missing.** The list lives in [Known AI Bots](https://github.com/known-ai-bots/known-ai-bots). Open an issue there with a link to its documentation or an example User-Agent.
 
 ## Sponsors
 
