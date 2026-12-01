@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2
+
+- Fix: 1.2.1 was published without the `aicrawlers` command (`npx aicrawlers`). It's back.
+
 ## 1.2.1
 
 - README: clearer description of how the list is checked each week. No code changes.

@@ -1,6 +1,6 @@
 {
   "name": "aicrawlers",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Known AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Bytespider, CCBot and 97 more) with what each one is for, isAiCrawler(userAgent), fake-bot verification, and blocking rules for robots.txt, nginx, Apache, Caddy, Cloudflare and Next.js. Zero dependencies.",
   "keywords": [
     "ai-crawlers",
@@ -50,7 +50,7 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "aicrawlers": "./dist/cli.js"
+    "aicrawlers": "dist/cli.js"
   },
   "exports": {
     ".": {
@@ -83,12 +83,13 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "tsup",
-    "test": "tsup --silent && vitest run",
+    "build": "npm run clean && tsup",
+    "test": "npm run clean && tsup --silent && vitest run",
     "typecheck": "tsc -p .",
     "prepublishOnly": "npm run typecheck && npm test",
     "check-sources": "tsup --silent && node scripts/check-sources.mjs",
-    "readme": "tsup --silent && node scripts/readme.mjs"
+    "readme": "tsup --silent && node scripts/readme.mjs",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
